@@ -10,24 +10,8 @@
 #define __SD_SPI_H__
 
 #include "main.h"
+#include "sd_types.h"
 #include <stdint.h>
-
-typedef enum {
-    SD_OK = 0,
-    SD_ERR_TIMEOUT,
-    SD_ERR_CMD,
-    SD_ERR_RESPONSE,
-    SD_ERR_CRC,
-    SD_ERR_PARAM,
-    SD_ERR_NOT_READY
-} sd_status_t;
-
-typedef enum {
-    SD_TYPE_MMC = 0,
-    SD_TYPE_V1 = 1,
-    SD_TYPE_V2 = 2,
-    SD_TYPE_V2HC = 4
-} sd_card_type_t;
 
 void SD_SPI_Init(void);
 sd_status_t SD_Init(void);

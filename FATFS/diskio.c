@@ -4,11 +4,19 @@
  */
 #include "ff.h"
 #include "diskio.h"
-#include "sd_spi.h"
+#include "sd_backend.h"
 #include "delay.h"
 #include <stddef.h>
 
 static DSTATUS s_disk_status = STA_NOINIT;
+
+/* 最近一次 SD_Init 的细粒度状态码（SD_OK=0），供上层观测 */
+volatile int32_t g_sd_last_init_status = -1;
+
+void disk_reset_status(void)
+{
+    s_disk_status = STA_NOINIT;
+}
 
 DSTATUS disk_status(BYTE pdrv)
 {
@@ -23,7 +31,12 @@ DSTATUS disk_initialize(BYTE pdrv)
     if (pdrv != 0U) {
         return STA_NOINIT;
     }
-    if (SD_Init() == SD_OK) {
+    if (s_disk_status == 0U) {
+        return 0U;   /* 已初始化，避免 FatFs 每次挂载重复跑完整卡初始化 */
+    }
+    sd_status_t st = SD_Init();
+    g_sd_last_init_status = (int32_t)st;
+    if (st == SD_OK) {
         s_disk_status = 0U;
     } else {
         s_disk_status = STA_NOINIT;
