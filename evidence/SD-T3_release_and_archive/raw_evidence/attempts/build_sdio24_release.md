@@ -40,5 +40,5 @@ Memory region         Used Size  Region Size  %age Used
           CCMRAM:           0 B        64 KB      0.00%
            FLASH:       27268 B         1 MB      2.60%
    text	   data	    bss	    dec	    hex	filename
-  27140	    120	  15832	  43092	   a854	/home/mythepsy92/program/Cube_MX/Cmake/STM32F407ZGT6/SdCard/build/sdio24_Release/SdCard.elf
+  27140	    120	  15832	  43092	   a854	<repo-root>/build/sdio24_Release/SdCard.elf
 ```

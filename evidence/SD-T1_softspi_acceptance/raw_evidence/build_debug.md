@@ -33,4 +33,4 @@ Memory region         Used Size  Region Size  %age Used
           CCMRAM:           0 B        64 KB      0.00%
            FLASH:      113940 B         1 MB     10.87%
    text	   data	    bss	    dec	    hex	filename
- 113832	    100	  12200	 126132	  1ecb4	/home/mythepsy92/program/Cube_MX/Cmake/STM32F407ZGT6/SdCard/build/Debug/SdCard.elf
+ 113832	    100	  12200	 126132	  1ecb4	<repo-root>/build/Debug/SdCard.elf

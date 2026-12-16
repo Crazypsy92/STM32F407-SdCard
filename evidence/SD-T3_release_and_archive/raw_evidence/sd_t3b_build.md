@@ -5,7 +5,7 @@
 Build type: Release
 -- Configuring done (0.0s)
 -- Generating done (0.0s)
--- Build files have been written to: /home/mythepsy92/program/Cube_MX/Cmake/STM32F407ZGT6/SdCard/build/Release
+-- Build files have been written to: <repo-root>/build/Release
 [1/2] Cleaning additional files...
 [2/2] Cleaning all built files...
 Cleaning... 27 files.
@@ -41,7 +41,7 @@ Memory region         Used Size  Region Size  %age Used
           CCMRAM:           0 B        64 KB      0.00%
            FLASH:       27284 B         1 MB      2.60%
    text	   data	    bss	    dec	    hex	filename
-  27156	    120	  15832	  43108	   a864	/home/mythepsy92/program/Cube_MX/Cmake/STM32F407ZGT6/SdCard/build/Release/SdCard.elf
+  27156	    120	  15832	  43108	   a864	<repo-root>/build/Release/SdCard.elf
 ```
 
 ## 2. Soft-SPI Release（仅编译，不烧录）
@@ -49,7 +49,7 @@ Memory region         Used Size  Region Size  %age Used
 Build type: Release
 -- Configuring done (0.0s)
 -- Generating done (0.0s)
--- Build files have been written to: /home/mythepsy92/program/Cube_MX/Cmake/STM32F407ZGT6/SdCard/build/spi_Release
+-- Build files have been written to: <repo-root>/build/spi_Release
 [1/2] Cleaning additional files...
 [2/2] Cleaning all built files...
 Cleaning... 27 files.
@@ -85,5 +85,5 @@ Memory region         Used Size  Region Size  %age Used
           CCMRAM:           0 B        64 KB      0.00%
            FLASH:       26808 B         1 MB      2.56%
    text	   data	    bss	    dec	    hex	filename
-  26680	    120	  15288	  42088	   a468	/home/mythepsy92/program/Cube_MX/Cmake/STM32F407ZGT6/SdCard/build/spi_Release/SdCard.elf
+  26680	    120	  15288	  42088	   a468	<repo-root>/build/spi_Release/SdCard.elf
 ```
