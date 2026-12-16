@@ -428,7 +428,16 @@ sd_status_t SD_WriteBlock(const uint8_t *buf, uint32_t sector)
 
 sd_status_t SD_ReadBlocks(uint8_t *buf, uint32_t sector, uint32_t count)
 {
+    uint32_t total = SD_GetSectorCount();
+
+    if (!s_ready) {
+        return SD_ERR_NOT_READY;
+    }
     if (buf == NULL || count == 0U) {
+        return SD_ERR_PARAM;
+    }
+    /* 多块范围校验用减法避免 sector + count 无符号溢出 */
+    if (sector >= total || count > total - sector) {
         return SD_ERR_PARAM;
     }
     for (uint32_t i = 0U; i < count; i++) {
@@ -442,7 +451,16 @@ sd_status_t SD_ReadBlocks(uint8_t *buf, uint32_t sector, uint32_t count)
 
 sd_status_t SD_WriteBlocks(const uint8_t *buf, uint32_t sector, uint32_t count)
 {
+    uint32_t total = SD_GetSectorCount();
+
+    if (!s_ready) {
+        return SD_ERR_NOT_READY;
+    }
     if (buf == NULL || count == 0U) {
+        return SD_ERR_PARAM;
+    }
+    /* 多块范围校验用减法避免 sector + count 无符号溢出 */
+    if (sector >= total || count > total - sector) {
         return SD_ERR_PARAM;
     }
     for (uint32_t i = 0U; i < count; i++) {

@@ -546,6 +546,7 @@ static sd_status_t sdio_xfer_checked(uint8_t is_write, uint8_t *buf,
 {
     uint32_t addr;
     uint32_t remaining = count;
+    uint32_t total = SD_GetSectorCount();
 
     if (!s_initialized) {
         return SD_ERR_NOT_READY;
@@ -553,7 +554,8 @@ static sd_status_t sdio_xfer_checked(uint8_t is_write, uint8_t *buf,
     if (buf == NULL || count == 0U) {
         return SD_ERR_PARAM;
     }
-    if (s_sector_count != 0U && sector >= s_sector_count) {
+    /* 多块范围校验用减法避免 sector + count 无符号溢出 */
+    if (sector >= total || count > total - sector) {
         return SD_ERR_PARAM;
     }
     addr = s_is_sdhc ? sector : (sector * 512U);

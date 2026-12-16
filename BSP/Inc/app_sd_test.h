@@ -51,6 +51,8 @@ typedef struct {
     uint32_t bench_write_kbps;
     uint32_t bench_read_kbps;
     uint32_t bench_run_count;
+    uint32_t key_single_count;   /* 已消费 KEY_EVENT_SHORT 次数（切页） */
+    uint32_t key_double_count;   /* 已消费 KEY_EVENT_DOUBLE 次数（当前页重跑，400ms 窗口） */
 } sd_bench_report_t;
 
 extern sd_bench_report_t g_sd_bench_report;

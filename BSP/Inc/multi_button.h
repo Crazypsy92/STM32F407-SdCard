@@ -16,7 +16,7 @@
 // Configuration constants - can be modified according to your needs
 #define TICKS_INTERVAL          5    // ms - timer interrupt interval
 #define DEBOUNCE_TICKS          3    // MAX 7 (0 ~ 7) - debounce filter depth
-#define SHORT_TICKS             (300 / TICKS_INTERVAL)   // short press threshold
+#define SHORT_TICKS             (400 / TICKS_INTERVAL)   // 单击/双击判定窗口：实测放宽至 400ms（原 300ms 对物理双击偏紧）
 #define LONG_TICKS              (1000 / TICKS_INTERVAL)  // long press threshold
 #define PRESS_REPEAT_MAX_NUM    15   // maximum repeat counter value
 

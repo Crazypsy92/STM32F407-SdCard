@@ -267,7 +267,6 @@ void App_SD_Test_Run(void)
 
     s_page = 1U;
     g_sd_bench_report.page = 1U;
-    report_backend_fields();
 
     /*
      * 强制重新初始化并单独计时：先清 diskio 缓存状态，再 disk_initialize；
@@ -284,6 +283,7 @@ void App_SD_Test_Run(void)
     sd_ok = (dstat == 0U) ? 1 : 0;
     g_sd_bench_report.card_type = sd_ok ? (uint32_t)SD_GetType() : 0U;
     g_sd_bench_report.sector_count = sd_ok ? SD_GetSectorCount() : 0U;
+    report_backend_fields();
 
     if (sd_ok) {
         mount_res = f_mount(&s_fs, "0:", 1U);
@@ -377,7 +377,6 @@ void App_SD_Test_RunBench(void)
 
     s_page = 2U;
     g_sd_bench_report.page = 2U;
-    report_backend_fields();
     g_sd_bench_report.bench_valid = 0U;
     g_sd_bench_report.bench_file_bytes = SD_BENCH_TOTAL;
     g_sd_bench_report.bench_mount_ok = 0U;
@@ -481,6 +480,7 @@ void App_SD_Test_RunBench(void)
     g_sd_bench_report.bench_result_pass =
         (uint32_t)(g_sd_bench_report.bench_valid && verify_ok);
     g_sd_bench_report.bench_run_count++;
+    report_backend_fields();
 
     draw_bench_page();
 }
@@ -567,6 +567,7 @@ void App_SD_Test_Task(void)
     g_sd_bench_report.key_events++;
 
     if (ev == KEY_EVENT_SHORT) {
+        g_sd_bench_report.key_single_count++;
         if (s_page == 1U) {
             s_page = 2U;
             g_sd_bench_report.page = 2U;
@@ -581,6 +582,7 @@ void App_SD_Test_Task(void)
             draw_basic_page();
         }
     } else if (ev == KEY_EVENT_DOUBLE) {
+        g_sd_bench_report.key_double_count++;
         if (s_page == 1U) {
             App_SD_Test_Run();
         } else {
