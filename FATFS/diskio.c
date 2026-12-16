@@ -1,6 +1,6 @@
 /**
  * @file    diskio.c
- * @brief   FatFS 磁盘接口，底层绑定 SD 卡 GPIO 模拟 SPI 驱动
+ * @brief   FatFS 磁盘接口，经 sd_backend.h 编译期绑定 SDIO 4-bit 或 GPIO 模拟 SPI 驱动
  */
 #include "ff.h"
 #include "diskio.h"

@@ -37,8 +37,8 @@ add_executable(${CMAKE_PROJECT_NAME})
 # SD 卡后端编译期二选一：ON=硬件 SDIO 4-bit + DMA2，OFF=原软 SPI 基线
 # （TF 卡座直连 3V3 无断电开关，SPI 模式后无法运行期热切回 SDIO）
 option(SD_USE_SDIO "Use hardware SDIO 4-bit backend (OFF = soft SPI baseline)" ON)
-# SDIO 数据时钟分频：CLKCR.CLKDIV；48MHz/(CLKDIV+2)：2=12MHz(默认稳妥)，0=24MHz(上限)
-set(SD_SDIO_CLK_DIV 2 CACHE STRING "SDIO data clock divider (CLKDIV)")
+# SDIO 数据时钟分频：CLKCR.CLKDIV；48MHz/(CLKDIV+2)：0=24MHz(默认，Release 3轮实测稳定)，2=12MHz(回退)
+set(SD_SDIO_CLK_DIV 0 CACHE STRING "SDIO data clock divider (CLKDIV)")
 
 # Add STM32CubeMX generated sources
 add_subdirectory(cmake/stm32cubemx)
@@ -52,7 +52,7 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # ----- LL 驱动（SPI / DMA，CubeMX 生成列表之外需要的部分） -----
     Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_ll_spi.c
-    # ----- BSP：TFT 使用硬件 SPI3，SD 卡使用 GPIO 模拟 SPI -----
+    # ----- BSP：TFT 使用硬件 SPI3；SD 卡后端按 SD_USE_SDIO 编译期二选一 -----
     BSP/Src/delay.c
     BSP/Src/bsp_spi.c
     BSP/Src/spi_stm32_ll.c

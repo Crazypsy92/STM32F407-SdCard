@@ -2,9 +2,9 @@
  * @file    sd_sdio.c
  * @brief   STM32F407 硬件 SDIO 4-bit + DMA2 驱动（寄存器级，无 HAL 依赖）
  * @details - 引脚：D0~D3=PC8~PC11，CLK=PC12，CMD=PD2，AF12，全部内部上拉
- *          - 时钟：SDIOCLK = PLL48CLK = 48 MHz；初始化 400 kHz，数据 12 MHz
+ *          - 时钟：SDIOCLK = PLL48CLK = 48 MHz；初始化 400 kHz，数据默认 24 MHz
  *            （SDIO_CK = 48 MHz / (CLKDIV + 2)，CLKDIV=118 -> 400 kHz，
- *              CLKDIV=2 -> 12 MHz，CLKDIV=0 -> 24 MHz 上限）
+ *              CLKDIV=0 -> 24 MHz 默认，CLKDIV=2 -> 12 MHz 回退）
  *          - 数据：DMA2 Stream3(CH4) 读、Stream6(CH4) 写，阻塞轮询完成标志
  *          - 仅支持 512 B 块，CMD17/18/24/25，多块用 CMD12 收尾
  */
@@ -16,7 +16,7 @@
 /* ============================ 配置 ============================ */
 #define SDIO_INIT_CLK_DIV       118U    /* 48 MHz / 120 = 400 kHz */
 #ifndef SD_SDIO_CLK_DIV
-#define SD_SDIO_CLK_DIV         2U      /* 48 MHz / 4 = 12 MHz；0 -> 24 MHz */
+#define SD_SDIO_CLK_DIV         0U      /* 0 -> 24 MHz 默认；2 -> 12 MHz 回退 */
 #endif
 #define SDIO_SDIOCLK_HZ         48000000U
 #define SD_TIMEOUT_MS           1000U
@@ -267,15 +267,16 @@ static sd_status_t sdio_transfer(uint8_t multi, uint8_t is_write,
             st = SD_ERR_CMD;
         }
     } else {
-        /* 写：先发命令，卡进入等待数据状态后再开 DMA 与 DPSM(DTEN) */
+        /* 写：DMA Stream 在命令阶段提前使能，保持 DPSM(DTEN) 关闭；
+         * 命令响应成功后再一次性写入 DMAEN|DTEN。
+         * 不能在使能 DMA 后立刻连写 DCTRL=DMAEN、DTEN：-Os 下 AHB(DMA) 与
+         * APB(SDIO) 写序/生效延迟会让 DTEN 丢失并导致写超时（实测 Release）。 */
+        LL_DMA_EnableStream(DMA2, stream);
         st = sdio_cmd(cmd_idx, cmd_arg, SDIO_CMD_RESP_SHORT, 0U, SD_TIMEOUT_MS);
         if ((st == SD_OK) && (sdio_r1_error(s_resp[0]) != 0U)) {
             st = SD_ERR_CMD;
         }
         if (st == SD_OK) {
-            /* 与 ST HAL 一致：先置 DMAEN，再启动 DMA Stream，最后置 DTEN */
-            SDIO->DCTRL = dctrl;
-            LL_DMA_EnableStream(DMA2, stream);
             SDIO->DCTRL = dctrl | SDIO_DCTRL_DTEN;
         }
     }
